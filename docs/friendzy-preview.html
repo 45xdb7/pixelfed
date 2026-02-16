@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Friendzy — Preview</title>
+  <style>
+    :root {
+      --bg: #0f1221;
+      --bg-soft: #1a1f36;
+      --card: #222845;
+      --text: #f4f6ff;
+      --muted: #b8bed8;
+      --pink: #ff4d8d;
+      --blue: #5ca9ff;
+      --green: #26d07c;
+      --danger: #ff5f5f;
+      --shadow: 0 20px 40px rgba(0,0,0,.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 20%, #2c275a 0, transparent 45%),
+        radial-gradient(circle at 90% 0%, #152f5f 0, transparent 40%),
+        var(--bg);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .app {
+      width: min(1080px, 100%);
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 20px;
+    }
+
+    .phone, .panel {
+      background: linear-gradient(180deg, #1d2240 0%, #171b31 100%);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .phone { padding: 16px; }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: .2px;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink), #ff8ab7);
+      box-shadow: 0 0 10px rgba(255,77,141,.7);
+    }
+
+    .stack {
+      position: relative;
+      height: 520px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #11152b;
+      border: 1px solid rgba(255,255,255,.05);
+    }
+
+    .card {
+      position: absolute;
+      inset: 0;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background-size: cover;
+      background-position: center;
+      transition: transform .25s ease, opacity .25s ease;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 35%, rgba(8,10,20,.9) 88%);
+      pointer-events: none;
+    }
+
+    .badge {
+      position: relative;
+      z-index: 2;
+      align-self: flex-start;
+      font-size: .78rem;
+      color: #fff;
+      background: rgba(0,0,0,.35);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 999px;
+      padding: 6px 10px;
+      margin-bottom: 8px;
+    }
+
+    .meta {
+      position: relative;
+      z-index: 2;
+    }
+
+    .meta h3 { margin: 0; font-size: 1.4rem; }
+    .meta p { margin: 6px 0 0; color: var(--muted); font-size: .95rem; }
+
+    .tags {
+      position: relative;
+      z-index: 2;
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: .76rem;
+      border-radius: 999px;
+      padding: 5px 9px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.2);
+    }
+
+    .actions {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 14px;
+      color: white;
+      font-weight: 700;
+      padding: 11px 10px;
+      cursor: pointer;
+      transition: transform .15s ease, filter .15s ease;
+    }
+
+    button:hover { transform: translateY(-1px); filter: brightness(1.05); }
+    .skip { background: #444b73; }
+    .like { background: linear-gradient(135deg, var(--pink), #ff6fa3); }
+    .super { background: linear-gradient(135deg, var(--blue), #85bfff); }
+
+    .panel {
+      padding: 18px;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 14px;
+      min-height: 620px;
+    }
+
+    .panel header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      padding-bottom: 10px;
+    }
+
+    .pill {
+      font-size: .78rem;
+      color: #0d1627;
+      background: #e6f2ff;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 12px;
+      min-height: 0;
+    }
+
+    .matches, .chat {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 18px;
+      padding: 12px;
+      overflow: auto;
+    }
+
+    .user {
+      padding: 10px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .status {
+      font-size: .75rem;
+      color: var(--green);
+    }
+
+    .bubble {
+      max-width: 78%;
+      margin: 8px 0;
+      padding: 9px 11px;
+      border-radius: 12px;
+      font-size: .92rem;
+      line-height: 1.35;
+    }
+
+    .left {
+      background: #2c3356;
+      border-bottom-left-radius: 4px;
+    }
+
+    .right {
+      background: linear-gradient(135deg, var(--pink), #ff7eb0);
+      margin-left: auto;
+      border-bottom-right-radius: 4px;
+    }
+
+    .composer {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    input {
+      flex: 1;
+      background: #11152a;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 12px;
+      color: #fff;
+      padding: 10px;
+    }
+
+    .send { background: linear-gradient(135deg, #4b9dff, #79bcff); }
+
+    .match-toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-140%);
+      background: linear-gradient(135deg, #20cf7a, #7cf6b4);
+      color: #032914;
+      font-weight: 800;
+      padding: 10px 14px;
+      border-radius: 999px;
+      transition: transform .35s ease;
+      box-shadow: var(--shadow);
+      z-index: 9;
+    }
+
+    .match-toast.show { transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 940px) {
+      .app { grid-template-columns: 1fr; }
+      .panel { min-height: 500px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="match-toast" id="toast">✨ It's a match !</div>
+  <main class="app">
+    <section class="phone">
+      <div class="topbar">
+        <div class="brand"><span class="dot"></span> Friendzy</div>
+        <small style="color:var(--muted)">Découverte</small>
+      </div>
+      <div class="stack" id="stack"></div>
+      <div class="actions">
+        <button class="skip" id="skipBtn">Skip</button>
+        <button class="like" id="likeBtn">Like</button>
+        <button class="super" id="superBtn">Super</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <header>
+        <strong>Messagerie après match</strong>
+        <span class="pill">Temps réel (mock)</span>
+      </header>
+      <div class="grid">
+        <aside class="matches" id="matches"></aside>
+        <section class="chat">
+          <div class="bubble left">Hey 👋 Ravi de te matcher sur Friendzy !</div>
+          <div class="bubble right">Yes ! On se prend un café ce weekend ? ☕</div>
+          <div class="bubble left">Grave, samedi 16h ?</div>
+          <div class="composer">
+            <input placeholder="Écris ton message..." />
+            <button class="send">Envoyer</button>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const profiles = [
+      {
+        name: 'Lina, 24',
+        city: 'Paris • 2 km',
+        bio: 'Fan de photo urbaine, brunch et techno chill.',
+        interests: ['Photo', 'Coffee', 'Electro'],
+        mood: 'Nouvelle en ville',
+        img: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        name: 'Thomas, 27',
+        city: 'Lyon • 5 km',
+        bio: 'Escalade, randonnées et discussions profondes.',
+        interests: ['Hiking', 'Climbing', 'Podcast'],
+        mood: 'Partant pour une sortie',
+        img: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        name: 'Nora, 25',
+        city: 'Bordeaux • 1 km',
+        bio: 'Cuisine du monde, running et concerts.',
+        interests: ['Food', 'Running', 'Live Music'],
+        mood: 'Toujours partante',
+        img: 'https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=800&q=80'
+      }
+    ];
+
+    let idx = 0;
+    const stack = document.getElementById('stack');
+    const matchesEl = document.getElementById('matches');
+    const toast = document.getElementById('toast');
+
+    const matches = ['Maya', 'Leo'];
+    const renderMatches = () => {
+      matchesEl.innerHTML = '<h4 style="margin:0 0 12px">Tes matchs</h4>' +
+        matches.map(name => `<div class="user"><strong>${name}</strong><span class="status">online</span></div>`).join('');
+    };
+
+    const renderCards = () => {
+      stack.innerHTML = '';
+      const visible = profiles.slice(idx, idx + 2);
+      visible.reverse().forEach((p, i) => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.style.zIndex = String(10 - i);
+        card.style.transform = i === 1 ? 'scale(.97) translateY(8px)' : 'none';
+        card.style.backgroundImage = `url(${p.img})`;
+        card.innerHTML = `
+          <span class="badge">${p.mood}</span>
+          <div class="meta">
+            <h3>${p.name}</h3>
+            <p>${p.city}</p>
+            <p>${p.bio}</p>
+            <div class="tags">${p.interests.map(t => `<span class='tag'>${t}</span>`).join('')}</div>
+          </div>
+        `;
+        stack.appendChild(card);
+      });
+
+      if (!visible.length) {
+        stack.innerHTML = `<div style="height:100%;display:grid;place-items:center;padding:24px;text-align:center;color:var(--muted)">
+          Plus de profils pour l’instant 💫<br/>Reviens plus tard.
+        </div>`;
+      }
+    };
+
+    const next = (action) => {
+      if (idx >= profiles.length) return;
+      const profile = profiles[idx];
+      if (action !== 'skip') {
+        matches.unshift(profile.name.split(',')[0]);
+        renderMatches();
+        toast.textContent = `✨ Match avec ${profile.name.split(',')[0]} !`;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 1400);
+      }
+      idx += 1;
+      renderCards();
+    };
+
+    document.getElementById('skipBtn').addEventListener('click', () => next('skip'));
+    document.getElementById('likeBtn').addEventListener('click', () => next('like'));
+    document.getElementById('superBtn').addEventListener('click', () => next('super'));
+
+    renderMatches();
+    renderCards();
+  </script>
+</body>
+</html>
